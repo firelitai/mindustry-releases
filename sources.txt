@@ -1,0 +1,104 @@
+================================================================
+ BGM 素材ソース / ライセンス記録  (sources.txt)
+================================================================
+プロジェクト : Hard Techno × 多幸感 オリジナルBGM (Suno Cover 種音源)
+楽曲スペック : 155 BPM / F minor / 62小節 / 約96秒(+リバーブ余韻3秒)
+出力         : bgm_final.wav (44.1kHz / 16bit / ステレオ) + bgm_final.mp3 (256kbps)
+取得日 / 制作日 : 2026-06-02
+制作ツール   : Python 3.11 + numpy + scipy (build_bgm.py)、MP3エンコードは ffmpeg
+
+----------------------------------------------------------------
+1. ライセンスに関する重要事項（必読）
+----------------------------------------------------------------
+本BGMに含まれる「全ての音」は、外部からダウンロードしたサンプルでは
+なく、build_bgm.py によって numpy/scipy で その場で合成した
+オリジナル波形 です。
+
+ ・実行環境(サンドボックス)から Freesound.org / Pixabay へは
+   ネットワークが遮断されており(HTTP 403)、CC0実音サンプルの
+   ダウンロードが行えませんでした。
+ ・そこで指示書の主旨（「CC0/PDのみ」「有名ゲーム・アニメ・楽曲の
+   音声/効果音は一切使わない」）を最も厳密に満たすため、
+   全ての打楽器・ベース・FX・パッド・リードを完全自前合成しました。
+ ・自前合成した波形は第三者の著作物・原盤を一切含まないため、
+   ライセンス上の制約はありません（実質 CC0 / Public Domain 相当）。
+   → クレジット表記も不要です。
+
+結論: 使用素材は 100% オリジナル合成 = CC0/PD相当。外部サンプル 0 件。
+
+----------------------------------------------------------------
+2. 合成した音素材の一覧（build_bgm.py 内の生成関数）
+----------------------------------------------------------------
+用途                    | 生成方法（合成手法）                         | ライセンス
+------------------------|----------------------------------------------|-----------
+Hard Techno Kick        | kick()        ピッチエンベロープ付サイン(165→48Hz)| 自前合成 / CC0相当
+                        |               + クリックノイズ + tanh歪み      |
+Clap                    | clap()        4連ノイズバースト + BP + 室内残響 | 自前合成 / CC0相当
+Snare / Snare roll      | snare()       ノイズ+185/330Hz胴鳴り + BP       | 自前合成 / CC0相当
+Closed Hat              | closed_hat()  HPノイズ 高速減衰                 | 自前合成 / CC0相当
+Open Hat                | open_hat()    HPノイズ 中速減衰                 | 自前合成 / CC0相当
+Ride                    | ride()        ノイズ + 高次倍音シマー           | 自前合成 / CC0相当
+Rumble / Sub Bass       | rumble()      サイン+倍音 tanh歪み LP(F1=43Hz)  | 自前合成 / CC0相当
+Reverse Bass            | reverse_bass()減衰ベースを逆再生(スウェル)      | 自前合成 / CC0相当
+Riser / Uplifter        | riser()       上昇LPノイズ + 上昇ピッチトーン   | 自前合成 / CC0相当
+Downlifter              | downlifter()  下降ピッチスイープ                | 自前合成 / CC0相当
+Impact / Boom           | impact()      30→90Hzサブブーム + HPノイズ      | 自前合成 / CC0相当
+Reverse Cymbal/Swoosh   | reverse_cymbal() HPノイズ減衰を逆再生           | 自前合成 / CC0相当
+Siren                   | siren()       周波数変調トライアングル          | 自前合成 / CC0相当
+Zap                     | zap()         下降スクエア波ブリップ            | 自前合成 / CC0相当
+Pad (Fm: F-Ab-C-Eb)     | pad_chord()   左右デチューンSAW積層 + LP        | 自前合成 / CC0相当
+Lead / Screech (D1/D4/D2)| lead_note()  7声supersaw(±18cent)+歪み+LP/BP  | 自前合成 / CC0相当
+Reverb                  | make_ir()     指数減衰ノイズIPによる畳み込み    | 自前合成 / CC0相当
+
+民族系女性ボーカル(任意): 未収録。CC0実音を入手できないため割愛し、
+   ボーカルは Suno Cover 側で付与する想定（下記 Styles/Lyrics 参照）。
+
+----------------------------------------------------------------
+3. 外部ソース確認ログ（取得日 2026-06-02）
+----------------------------------------------------------------
+ ・https://freesound.org/        … HTTP 403（サンドボックスから遮断・取得不可）
+ ・https://pixabay.com/          … HTTP 403（サンドボックスから遮断・取得不可）
+ ・https://pypi.org/             … HTTP 200（numpy/scipy 導入に使用）
+ → よって外部音源ファイルは一切ダウンロード・使用していない。
+
+----------------------------------------------------------------
+4. ミックス/マスタリング仕様
+----------------------------------------------------------------
+ ・ミックス優先: ①Kick ②Lead Hook ③Rumble Bass ④その他
+ ・サイドチェイン: キック4つ打ちトリガーで Bass/Pad をダッキング(深0.82/τ85ms)
+ ・配置: Kick/Bass/Lead = モノ中央 / Pad・FX・Hat = ステレオ(Reels対策)
+ ・バス処理: tanhサチュレーション + ブリックウォール風リミッター
+ ・実測(近似BS.1770): 約 -6.1 LUFS / True Peak -0.45 dBFS（目標 -8〜-6 内）
+
+----------------------------------------------------------------
+5. Suno Cover 設定（指示書 §5 をそのまま添付）
+----------------------------------------------------------------
+[Styles]
+distorted industrial hard techno, hyper techno, neo rave, festival hard dance,
+155 BPM, F minor, gritty overdriven hard techno kick, rumble bass,
+screeching acid lead, hypnotic female ethnic vocal chant, balkan middle-eastern modal scat,
+heavy sidechain pump, white noise riser, reverse bass, machine-gun percussion,
+warehouse rave, boiler room, euphoric uplifting drop, mystic intro, fake drop, two drops
+
+[Exclude]
+clean, polished, pop, soft, mainstream EDM, ballad, lo-fi, acoustic, happy, 8-bit, chiptune
+
+[Slider] Weirdness 25 / Style Influence 88 / Audio Influence 65
+  ※メロディが消えたら Audio Influence を 80 に上げる。
+
+[Lyrics(スキャット)]
+[Intro] Na-ri-ya... so-le-ya... Ah-le-ya-oh...
+[Build Up] Na-ri-ya, le-ya / Na-ri-ya, le-ya-oh / So-le-ya, oh-ya / Ah-le-ya-oh!
+[Fake Drop] Ah-le-ya-oh... Na... ri... ya...
+[Drop] (Na-ri-ya!) so-le-ya / Ah-le-ya, oh-ya! / (Na-ri-ya!) so-le-ya / Ah-le-ya-oh!
+[Break] Ah-le-ya... oh-ya... / So-le-ya... oh... / Na-ri-ya... le-ya...
+[Drop 2] (Hey!) Na-ri-ya! (Ya-oh!) / Ah-le-ya, oh-ya! / Mar-za-le! Mar-za-le! / (Na-ri-ya!) so-le-ya, oh!
+[Outro] Na-ri-ya... so-le-ya... Ah-le-ya-oh...
+
+----------------------------------------------------------------
+6. 再生成方法
+----------------------------------------------------------------
+  pip install numpy scipy imageio-ffmpeg
+  python3 build_bgm.py            # -> bgm_final.wav
+  bash   build.sh                 # -> bgm_final.mp3 (256kbps)
+================================================================
