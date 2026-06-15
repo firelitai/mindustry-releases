@@ -1,0 +1,59 @@
+# アフィリエイトレビュー自動化エージェント 設定ファイル
+# このファイルをコピーして config.yaml を作成し、各値を設定してください
+
+anthropic:
+  api_key: "sk-ant-..."          # Claude APIキー
+
+amazon:
+  associate_tag: "yourtag-22"    # Amazonアソシエイトタグ
+  # カテゴリー別の新着/ランキングURL（スクレイピング対象）
+  categories:
+    - name: "家電"
+      url: "https://www.amazon.co.jp/gp/new-releases/electronics"
+    - name: "カメラ"
+      url: "https://www.amazon.co.jp/gp/new-releases/photo"
+    - name: "スマホアクセサリ"
+      url: "https://www.amazon.co.jp/gp/new-releases/wireless"
+    - name: "パソコン周辺機器"
+      url: "https://www.amazon.co.jp/gp/new-releases/computers"
+
+product_filter:
+  min_price: 20000               # 最低価格（円）。高単価商品を狙う
+  max_price: 500000              # 最高価格（円）
+  min_reviews: 0                 # 最低レビュー数（新着は0でOK）
+  max_reviews: 100               # 100件未満＝まだ記事が少ないブルーオーシャン
+
+article:
+  model: "claude-opus-4-8"       # 使用するClaudeモデル
+  language: "ja"                 # 記事言語
+  # 記事に含めるセクション
+  sections:
+    - "製品概要・スペック"
+    - "購入前に知っておくべきポイント"
+    - "実際の使用感・メリット"
+    - "デメリット・注意点"
+    - "競合製品との比較"
+    - "こんな人におすすめ"
+    - "総評・評価まとめ"
+  # 記事の文字数目安
+  target_chars: 3000
+
+poster:
+  platform: "note"               # "note" or "hatena"
+
+  note:
+    email: "your@email.com"
+    password: "yourpassword"
+    # 記事公開設定
+    publish: true                # false にすると下書き保存
+
+  hatena:
+    blog_id: "yourid.hatenablog.com"
+    api_key: "hatena-api-key"
+    hatena_id: "your-hatena-id"
+    publish: true                # false にすると下書き保存
+
+pipeline:
+  max_products_per_run: 5        # 1回の実行で処理する最大商品数
+  delay_between_posts: 30        # 投稿間隔（秒）。垢バン対策
+  dry_run: false                 # true にすると記事を投稿せず確認のみ
