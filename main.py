@@ -4,6 +4,8 @@ AI アフィリエイトレビュー自動化エージェント
 使い方: python main.py [--config config.yaml] [--dry-run]
 """
 
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +16,17 @@ from rich.console import Console
 
 load_dotenv()
 console = Console()
+
+
+def _expand_env_vars(obj):
+    """設定値の ${VAR} を環境変数で再帰的に置換する"""
+    if isinstance(obj, str):
+        return re.sub(r'\$\{(\w+)\}', lambda m: os.environ.get(m.group(1), m.group(0)), obj)
+    if isinstance(obj, dict):
+        return {k: _expand_env_vars(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_expand_env_vars(i) for i in obj]
+    return obj
 
 
 @click.command()
@@ -31,7 +44,7 @@ def main(config: str, dry_run: bool, product_url: str | None):
         sys.exit(1)
 
     with open(cfg_path, encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+        cfg = _expand_env_vars(yaml.safe_load(f))
 
     if dry_run:
         cfg["pipeline"]["dry_run"] = True

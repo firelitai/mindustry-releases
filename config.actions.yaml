@@ -1,0 +1,58 @@
+# GitHub Actions用設定
+# APIキー・パスワード等のシークレットはすべてGitHub Secretsから環境変数で注入される
+# このファイルはリポジトリにコミットしてOK（機密情報なし）
+
+anthropic:
+  api_key: "${ANTHROPIC_API_KEY}"
+
+amazon:
+  associate_tag: "${AMAZON_ASSOCIATE_TAG}"
+  categories:
+    - name: "家電"
+      url: "https://www.amazon.co.jp/gp/new-releases/electronics"
+    - name: "カメラ・光学機器"
+      url: "https://www.amazon.co.jp/gp/new-releases/photo"
+    - name: "スマホ・タブレット"
+      url: "https://www.amazon.co.jp/gp/new-releases/wireless"
+    - name: "パソコン周辺機器"
+      url: "https://www.amazon.co.jp/gp/new-releases/computers"
+    - name: "ホーム＆キッチン"
+      url: "https://www.amazon.co.jp/gp/new-releases/kitchen"
+
+product_filter:
+  min_price: 20000
+  max_price: 500000
+  min_reviews: 0
+  max_reviews: 100
+
+article:
+  model: "claude-opus-4-8"
+  language: "ja"
+  sections:
+    - "製品概要・スペック"
+    - "購入前に知っておくべきポイント"
+    - "実際の使用感・メリット"
+    - "デメリット・注意点"
+    - "競合製品との比較"
+    - "こんな人におすすめ"
+    - "総評・評価まとめ"
+  target_chars: 3000
+
+poster:
+  platform: "note"   # "note" or "hatena" に変更可能
+
+  note:
+    email: "${NOTE_EMAIL}"
+    password: "${NOTE_PASSWORD}"
+    publish: true
+
+  hatena:
+    hatena_id: "${HATENA_ID}"
+    api_key: "${HATENA_API_KEY}"
+    blog_id: "${HATENA_BLOG_ID}"
+    publish: true
+
+pipeline:
+  max_products_per_run: 5
+  delay_between_posts: 30
+  dry_run: false

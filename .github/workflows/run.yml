@@ -1,0 +1,63 @@
+name: アフィリエイト記事 自動投稿
+
+on:
+  schedule:
+    - cron: '0 23 * * *'   # 毎日08:00 JST（UTC 23:00）
+  workflow_dispatch:         # GitHub上のボタンで手動実行も可
+    inputs:
+      dry_run:
+        description: '投稿せず記事確認のみ (true/false)'
+        required: false
+        default: 'false'
+      product_url:
+        description: 'Amazon商品URLを直接指定（省略で自動スキャン）'
+        required: false
+        default: ''
+
+jobs:
+  post-articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 依存パッケージインストール
+        run: pip install -r requirements.txt
+
+      - name: 実行
+        env:
+          ANTHROPIC_API_KEY:     ${{ secrets.ANTHROPIC_API_KEY }}
+          AMAZON_ASSOCIATE_TAG:  ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          NOTE_EMAIL:            ${{ secrets.NOTE_EMAIL }}
+          NOTE_PASSWORD:         ${{ secrets.NOTE_PASSWORD }}
+          HATENA_ID:             ${{ secrets.HATENA_ID }}
+          HATENA_API_KEY:        ${{ secrets.HATENA_API_KEY }}
+          HATENA_BLOG_ID:        ${{ secrets.HATENA_BLOG_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ github.event.inputs.product_url }}" ]; then
+            ARGS="$ARGS --product-url '${{ github.event.inputs.product_url }}'"
+          fi
+          python main.py --config config.actions.yaml $ARGS
+
+      - name: 投稿結果をアーティファクトとして保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ github.run_number }}
+          path: |
+            results.jsonl
+            output/
+          if-no-files-found: ignore
+          retention-days: 30
